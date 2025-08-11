@@ -9,19 +9,22 @@
               (input)="changeContent($event)" placeholder="Ex. It makes me feel..."></textarea>
   </mat-form-field>
 
-  <div *ngIf="contentChanged" style="margin-bottom: 15px">
-    <button mat-raised-button color="warn" (click)="uploadNewContent()">Save</button>
+  <div style="margin-bottom: 15px">
+    <button mat-raised-button color="warn" (click)="uploadNewContent()" [disabled]="!contentChanged">Save</button>
   </div>
 
   <div id="buttons-div">
-    <button mat-fab color="warn" (click)="copyToClipboard(textAreaContent)">
+    <button mat-fab color="warn" (click)="copyToClipboard(textAreaContent)" matTooltip="Copy">
       <mat-icon>content_copy</mat-icon>
     </button>
-    <button mat-fab color="accent" (click)="cut()">
+    <button mat-fab color="accent" (click)="cut()" matTooltip="Cut">
       <mat-icon>content_cut</mat-icon>
     </button>
-    <button mat-fab color="primary" (click)="paste()">
+    <button mat-fab color="primary" (click)="paste()" matTooltip="Paste from clipboard">
       <mat-icon>content_paste</mat-icon>
+    </button>
+    <button mat-fab (click)="clear()" matTooltip="Clear">
+      <mat-icon>clear</mat-icon>
     </button>
   </div>
 

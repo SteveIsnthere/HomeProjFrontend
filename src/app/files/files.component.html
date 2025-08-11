@@ -1,4 +1,20 @@
 <main>
+  <mat-toolbar>
+    <button mat-icon-button (click)="fileInput.click()" matTooltip="Upload files">
+      <mat-icon>upload</mat-icon>
+    </button>
+    <button mat-icon-button (click)="triggerReloadEvent()" matTooltip="Refresh file list">
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <span class="toolbar-spacer"></span>
+    <button mat-icon-button (click)="downloadAll()" [disabled]="selectedFileIds.length === 0" matTooltip="Download selected files">
+      <mat-icon>download</mat-icon>
+    </button>
+    <button mat-icon-button (click)="deleteAll()" [disabled]="selectedFileIds.length === 0" matTooltip="Delete selected files">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-toolbar>
+
   <mat-progress-bar mode="indeterminate" *ngIf="!finishedLoading"></mat-progress-bar>
   <mat-selection-list #fileList [(ngModel)]="selectedOptions"
                       (selectionChange)="onFileListSelectionChange(fileList.selectedOptions.selected)">
@@ -10,16 +26,5 @@
     </mat-list-option>
   </mat-selection-list>
 
-  <ng-container *ngIf="selectedFileIds.length > 0">
-    <button id="delete-button" mat-raised-button color="accent" (click)="deleteAll()">Delete</button>
-    <button id="download-button" mat-raised-button color="warn" (click)="downloadAll()">Download</button>
-  </ng-container>
-
-  <button *ngIf="selectedFileIds.length == 0" id="upload-button" mat-fab color="primary" (click)="fileInput.click()">
-    <mat-icon>upload</mat-icon>
-  </button>
-  <button *ngIf="selectedFileIds.length == 0" id="reload-button" mat-fab color="warn" (click)="triggerReloadEvent()">
-    <mat-icon>refresh</mat-icon>
-  </button>
   <input hidden type="file" multiple #fileInput (change)="onFileToUploadSelected($event)"/>
 </main>

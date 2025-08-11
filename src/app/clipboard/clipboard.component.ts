@@ -91,4 +91,9 @@ export class ClipboardComponent implements OnInit {
       console.log(`Dialog result: ${result}`);
     });
   }
+
+  clear() {
+    this.textAreaContent = '';
+    this.contentChanged = true;
+  }
 }

@@ -143,29 +143,28 @@ export class FilesComponent implements OnInit {
   }
 
   fileIcon(fileName: string): string {
-    const ext = fileName.split('.').pop();
-    //convert to lowercase
+    const ext = fileName.split('.').pop()?.toLowerCase();
+
     if (ext === undefined) {
-      return ""
-    }
-    ext.toLowerCase();
-
-    if (ext === 'txt' || ext === 'docx' || ext === 'xlsx') {
-      return 'description';
-    } else if (ext === 'pdf') {
-      return 'picture_as_pdf';
-    } else if (ext === 'jpg' || ext === 'jpeg' || ext === 'png' || ext === 'gif' || ext === 'svg' || ext === 'webp' || ext === 'tiff' || ext === 'heif' || ext === 'heic' || ext === 'dng') {
-      return 'image';
-    } else if (ext === 'mp4' || ext === 'webm' || ext === 'ogg' || ext === 'mp3' || ext === 'wav' || ext === 'flac' || ext === 'aac' || ext === 'm4a' || ext === 'opus') {
-      return 'movie';
-    } else if (ext === 'zip' || ext === 'rar' || ext === '7z' || ext === 'tar' || ext === 'gz' || ext === 'bz2' || ext === 'xz' || ext === 'zst' || ext === 'lz' || ext === 'lz4' || ext === 'lzo' || ext === 'z') {
-      return 'archive';
-    } else if (ext === 'exe' || ext === 'msi' || ext === 'deb' || ext === 'rpm' || ext === 'apk' || ext === 'appimage' || ext === 'dmg' || ext === 'pkg' || ext === 'jar' || ext === 'run' || ext === 'bin' || ext === 'sh' || ext === 'bat' || ext === 'vbs' || ext === 'cmd' || ext === 'com' || ext === 'gadget' || ext === 'wsf' || ext === 'app' || ext === 'vb' || ext === 'ps1' || ext === 'psm1' || ext === 'psd1' || ext === 'psc1' || ext === 'ps1xml' || ext === 'clixml' || ext === 'pssc' || ext === 'msh' || ext === 'msh1' || ext === 'msh2' || ext === 'mshxml' || ext === 'msh1xml' || ext === 'msh2xml' || ext === 'scf' || ext === 'lnk' || ext === 'inf' || ext === 'reg' || ext === 'appref-ms' || ext === 'ws' || ext === 'scf' || ext === 'lnk' || ext === 'inf' || ext === 'reg' || ext === 'appref-ms' || ext === 'ws') {
-      return 'build';
-    } else if (ext === 'html' || ext === 'htm' || ext === 'xhtml' || ext === 'xml' || ext === 'css' || ext === 'js' || ext === 'ts' || ext === 'tsx' || ext === 'jsx' || ext === 'php' || ext === 'py' || ext === 'rb' || ext === 'java' || ext === 'c' || ext === 'cpp' || ext === 'h' || ext === 'hpp' || ext === 'cs' || ext === 'go' || ext === 'rs' || ext === 'swift' || ext === 'kt' || ext === 'dart' || ext === 'pl' || ext === 'sql' || ext === 'json' || ext === 'yaml' || ext === 'yml' || ext === 'toml' || ext === 'ini' || ext === 'cfg' || ext === 'conf' || ext === 'md' || ext === 'markdown' || ext === 'rst' || ext === 'tex' || ext === 'rtf' || ext === 'odt' || ext === 'doc' || ext === 'docx' || ext === 'xls' || ext === 'xlsx' || ext === 'ppt' || ext === 'pptx' || ext === 'odp' || ext === 'ods' || ext === 'odt' || ext === 'csv' || ext === 'tsv' || ext === 'tex' || ext === 'rtf' || ext === 'odt' || ext === 'doc' || ext === 'docx' || ext === 'xls' || ext === 'xlsx' || ext === 'ppt' || ext === 'pptx' || ext === 'odp' || ext === 'ods' || ext === 'odt' || ext === 'csv' || ext === 'tsv') {
-      return 'code';
+      return 'folder';
     }
 
-    return "folder"
+    const iconMappings: { [key: string]: string[] } = {
+      'description': ['txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'odt', 'ods', 'odp', 'rtf', 'tex', 'csv', 'tsv'],
+      'picture_as_pdf': ['pdf'],
+      'image': ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'tiff', 'heif', 'heic', 'dng', 'bmp'],
+      'movie': ['mp4', 'webm', 'ogg', 'mp3', 'wav', 'flac', 'aac', 'm4a', 'opus'],
+      'archive': ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz', 'zst', 'lz', 'lz4', 'lzo', 'z'],
+      'build': ['exe', 'msi', 'deb', 'rpm', 'apk', 'appimage', 'dmg', 'pkg', 'jar', 'run', 'bin', 'sh', 'bat', 'vbs', 'cmd', 'com', 'gadget', 'wsf', 'app', 'vb', 'ps1', 'psm1', 'psd1', 'psc1', 'ps1xml', 'clixml', 'pssc', 'msh', 'msh1', 'msh2', 'mshxml', 'msh1xml', 'msh2xml', 'scf', 'lnk', 'inf', 'reg', 'appref-ms', 'ws'],
+      'code': ['html', 'htm', 'xhtml', 'xml', 'css', 'js', 'ts', 'tsx', 'jsx', 'php', 'py', 'rb', 'java', 'c', 'cpp', 'h', 'hpp', 'cs', 'go', 'rs', 'swift', 'kt', 'dart', 'pl', 'sql', 'json', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'conf', 'md', 'markdown', 'rst']
+    };
+
+    for (const icon in iconMappings) {
+      if (iconMappings[icon].includes(ext)) {
+        return icon;
+      }
+    }
+
+    return 'folder';
   }
 }
